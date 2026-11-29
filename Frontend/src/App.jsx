@@ -7,6 +7,7 @@ import Requests from './pages/Requests/requests.jsx';
 import ReportIssue from './pages/ReportIssue/reportIssue.jsx';
 import Payment from './pages/payments/payment.jsx';
 import Login from './pages/Login/login.jsx';
+import SignUp from './pages/signup/signup.jsx';
 
 function App() {
   
@@ -21,6 +22,7 @@ function App() {
         <Route path='/reportIssue' element={<ReportIssue show={show} setShow={setShow}/>}/>
         <Route path='/payments' element={<Payment show={show} setShow={setShow}/>}/>
         <Route path='/login' element={<Login/>}/>
+        <Route path='/signup' element={<SignUp/>}/>
       </Routes>
     </div>
     </>

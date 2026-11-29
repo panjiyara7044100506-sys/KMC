@@ -1,17 +1,18 @@
 import db from "../config/db/db.js";
 import bcrypt from 'bcrypt'
 import { generateToken } from "./auth.controller.js";
+
 export async function createUser(req,res){
     const {name,email,password,role,profile_image,phone} = req.body;
     try{
         const userExist = await db.query('SELECT * FROM users WHERE email=$1',[email])
-        if(userExist.rows.length>0) return res.json("user already exist");
+        if(userExist.rows.length>0) return res.json({success:false,message:"user already exist"});
 
         const hash = await bcrypt.hash(password,10);
         const user = await db.query('INSERT INTO users (name,email,password,role,profile_image,phone) VALUES ($1,$2,$3,$4,$5,$6) RETURNING*',[name,email,hash,role,profile_image,phone]);
         const token = await generateToken(user.rows[0]);
         res.setHeader("Authorization",`Bearer ${token}`)
-        return res.json({user:user.rows[0],token:token});
+        return res.json({success:true,user:user.rows[0],token:token});
 
     }catch(err){
         console.log(err)

@@ -6,7 +6,7 @@ import { useUser } from "../../context/userProvider.jsx";
 function Header() {
     const location = useLocation();
 
-    const{userData} = useUser();
+    const{userData,logOut} = useUser();
     console.log(userData)
     return (
         <div className="header">
@@ -30,10 +30,13 @@ function Header() {
             <div className="header-right">
                 {userData===null?
                 <div className="header-login_btn">
-                    <a className="signup-link" href="">sign up</a>
+                    <a className="signup-link" href="/signup">sign up</a>
                     <a className="login-link" href="/login">login</a>
                 </div>:
+                <>
                 <div className="header-login-profile" style={{borderRadius:"50%",color:"black",backgroundColor:"orange",width:"40px",display:"flex",justifyContent:"center",alignItems:"center"}}>{userData.name}</div>
+                <div className="header-logout-profile" style={{border:"0px",color:"black",backgroundColor:"orange",width:"40px",height:"10px"}} onClick={logOut}>logout</div>
+                </>
                 }
                 <button className="emergency_btn">emergency 112</button>
             </div>
