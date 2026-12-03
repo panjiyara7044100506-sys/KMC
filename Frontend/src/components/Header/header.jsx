@@ -34,8 +34,13 @@ function Header() {
                     <a className="login-link" href="/login">login</a>
                 </div>:
                 <>
-                <div className="header-login-profile" style={{borderRadius:"50%",color:"black",backgroundColor:"orange",width:"40px",display:"flex",justifyContent:"center",alignItems:"center"}}>{userData.name}</div>
-                <div className="header-logout-profile" style={{border:"0px",color:"black",backgroundColor:"orange",width:"40px",height:"10px"}} onClick={logOut}>logout</div>
+                <div className="header-login-profile" style={{borderRadius:"50%",color:"black",backgroundColor:"orange",width:"40px",display:"flex",justifyContent:"center",alignItems:"center",position:"relative",cursor:"pointer",textTransform:"uppercase"}}>{userData.name.charAt(0)}
+                        <div className="profile-dropdown-menu">
+                            <a href="/profile">profile</a>
+                            <a href="/setting">setting</a>
+                            <a onClick={logOut}>log out</a>
+                        </div>
+                </div>
                 </>
                 }
                 <button className="emergency_btn">emergency 112</button>

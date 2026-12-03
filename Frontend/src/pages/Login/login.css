@@ -22,7 +22,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-  height: 88vh;
+  height: 88.1vh;
    background: linear-gradient(135deg, #FF5F1F 0%, #FFC000 100%);
 }
 .login-signup-content{

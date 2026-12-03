@@ -2,14 +2,17 @@ import React, { useState } from "react";
 import './reportIssue.css'
 import Sidebar from "../../components/Sidebar/sidebar";
 import Hamburger from "../../components/Hamburger/Hamburger";
+import { userIssueForm } from "../../context/formContext/userIssue.jsx";
+import { Form } from "react-router-dom";
 
 function ReportIssue({ show, setShow }) {
-
-    const[formData,setFormData]=useState({
+    const{issueSubmit} = userIssueForm()
+    const InitalFormState = {
         issueInfo:{
             title:"",
             description:"",
             category:"",
+            image_url:"",
         },
         siteLocation:{
             fullAddress:"",
@@ -25,7 +28,8 @@ function ReportIssue({ show, setShow }) {
             email:"",
             phone:""
         }
-})
+    }
+    const[formData,setFormData]=useState(InitalFormState);
 
 function handleChange(e,section){
     const{name,value}=e.target;
@@ -38,10 +42,26 @@ function handleChange(e,section){
     }))
 }
 
-function handleSubmit(e){
+ async function handleSubmit(e){
     e.preventDefault();
-    console.log(formData);
+    const data = {
+        title:formData.issueInfo.title,
+        description:formData.issueInfo.description,
+        category:formData.issueInfo.category,
+        image_url:formData.issueInfo.image_url,
+        latitude:formData.siteLocation.latitude,
+        longitude:formData.siteLocation.longitude,
+        address:formData.siteLocation.fullAddress,
+        priority:"medium"
+    }
+    console.log(data);
+
+    // console.log("Context function:", issueSubmit);
+
+   await issueSubmit(data);
+    setFormData(InitalFormState);
 }
+
     return (
         <div className="report-issue">
             <Sidebar show={show} setShow={setShow}/>
@@ -65,25 +85,27 @@ function handleSubmit(e){
                             category
                             <select name="category" value={formData.issueInfo.category} onChange={(e)=>handleChange(e,"issueInfo")} className="option report-issue-form-inputs">
                                 <option value="pothole">pothole</option>
-                                <option value="waterlog">waterlog</option>
-                                <option value="waterpollution">water pollution</option>
+                                <option value="water">water</option>
+                                <option value="streetlight">streetlight</option>
                                 <option value="drainage">drainage</option>
+                                <option value="garbage">garbage</option>
+                                <option value="others">others</option>
                             </select>
                         </label>
                         <label htmlFor="userfile" style={{alignItems:"flex-start"}}>
                             Upload Image
-                            <input type="file" className="report-issue-form-inputs"/>
+                            <input type="text" className="report-issue-form-inputs" name="image_url" value={formData.issueInfo.image_url} onChange={(e)=>handleChange(e,"issueInfo")}/>
                         </label>
                         </div>
                     </div>
                     <div className="report-issue-location-container">
                         <h3 className="report-issue-form-h3">site location</h3>
                         <div className="report-issue-location">
-                            <label htmlFor="fulladdress"> full address<input type="text" name="fullAddress" value={formData.siteLocation.fullAddress} onChange={(e)=>handleChange(e,"siteLocation")} placeholder="full address" className="report-issue-form-inputs" /></label>
-                            <label htmlFor="landmark">landmark<input type="text" name="landmark" value={formData.siteLocation.landmark} onChange={(e)=>handleChange(e,"siteLocation")} placeholder="landmark" className="report-issue-form-inputs" /></label>
-                            <label htmlFor="city">ctiy<input type="text" name="city" value={formData.siteLocation.city} onChange={(e)=>handleChange(e,"siteLocation")} placeholder="city" className="report-issue-form-inputs" /></label>
-                            <label htmlFor="state">state<input type="text" name="state" value={formData.siteLocation.state} onChange={(e)=>handleChange(e,"siteLocation")} placeholder="state" className="report-issue-form-inputs" /></label>
-                            <label htmlFor="pincode">pinode<input type="text" name="pincode" value={formData.siteLocation.pincode} onChange={(e)=>handleChange(e,"siteLocation")} placeholder="pincode" className="report-issue-form-inputs" /></label>
+                            <label htmlFor="fulladdress"> full address<input type="text" name="fullAddress" value={formData.siteLocation.fullAddress} onChange={(e)=>handleChange(e,"siteLocation")} placeholder="full address" className="report-issue-form-inputs"/></label>
+                            <label htmlFor="landmark">landmark<input type="text" name="landmark" value={formData.siteLocation.landmark} onChange={(e)=>handleChange(e,"siteLocation")} placeholder="landmark" className="report-issue-form-inputs"/></label>
+                            <label htmlFor="city">ctiy<input type="text" name="city" value={formData.siteLocation.city} onChange={(e)=>handleChange(e,"siteLocation")} placeholder="city" className="report-issue-form-inputs"/></label>
+                            <label htmlFor="state">state<input type="text" name="state" value={formData.siteLocation.state} onChange={(e)=>handleChange(e,"siteLocation")} placeholder="state" className="report-issue-form-inputs"/></label>
+                            <label htmlFor="pincode">pinode<input type="text" name="pincode" value={formData.siteLocation.pincode} onChange={(e)=>handleChange(e,"siteLocation")} placeholder="pincode" className="report-issue-form-inputs"/></label>
                             <label htmlFor="location" style={{alignItems:"flex-start"}}>location
                                <section style={{display:"flex",flexDirection:"row",gap:"12px"}}>
                                     <input type="text" name="latitude" value={formData.siteLocation.latitude} onChange={(e)=>handleChange(e,"siteLocation")} placeholder="latitude" className="report-issue-form-inputs" />

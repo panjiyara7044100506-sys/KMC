@@ -89,6 +89,9 @@
     font-weight: 800;
     
 }
+
+
+
 .signup-link{
  color: #FF5F1F;
  font-size: 14px;
@@ -106,4 +109,33 @@
     font-size:14px;
     padding: 10px 20px;
     font-weight: 800;
+}
+.profile-dropdown-menu{
+    display: none;
+    position: absolute;
+    background-color: rgb(199, 196, 196);
+    left: -5px;
+    top: 39px;
+    padding: 10px;
+    border-radius: 10px;
+    z-index: 3;
+    width: 150px;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+    text-transform: capitalize;
+}
+.profile-dropdown-menu a{
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+    margin: 0;
+    border-radius: 5px;
+}
+.profile-dropdown-menu a:hover{
+    background-color: black;
+    color: white;
+}
+.header-login-profile:hover .profile-dropdown-menu{
+    display: flex;
 }
